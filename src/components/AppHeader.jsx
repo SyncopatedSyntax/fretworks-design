@@ -2,13 +2,16 @@
 // (hamburger + drawer + Ko-fi), but identifies the current tool with the brand
 // LogoMark + the tool's registry name. `children` is the app-specific control
 // slot (e.g. a Degrees toggle). Ko-fi collapses to a ☕ icon on narrow screens.
-import { useState } from "react";
+import { useState, useLayoutEffect } from "react";
+import { applyTextSize, readTextSize } from "../textSize.js";
 import { ToolDrawer } from "./ToolDrawer.jsx";
 import { KOFI, HOME_PATH, toolByKey } from "../tools.js";
 
 export function AppHeader({ toolKey, children }) {
   const [open, setOpen] = useState(false);
   const tool = toolByKey(toolKey);
+  // The toolbox-wide text size (textSize.js), applied before the first paint.
+  useLayoutEffect(() => { applyTextSize(readTextSize()); }, []);
 
   return (
     <>

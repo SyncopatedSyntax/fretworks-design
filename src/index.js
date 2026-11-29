@@ -16,6 +16,12 @@ export { InstallPrompt } from "./components/InstallPrompt.jsx";
 export { ProgressBackup } from "./components/ProgressBackup.jsx";
 export { exportProgress, importProgress } from "./backup.js";
 export { useWakeLock, wakeLockSupported } from "./useWakeLock.js";
+// Toolbox-wide text size, the shared key picker and the standard Settings parts.
+export { TEXT_SIZES, TEXT_SIZE_KEY, readTextSize, setTextSize, applyTextSize, normTextSize, zoomFor, prettyKey } from "./textSize.js";
+export { useTextSize } from "./useTextSize.js";
+export { updateApp } from "./update.js";
+export { KeyPicker } from "./components/KeyPicker.jsx";
+export { SupportBanner, SettingsCard, TextSizeSetting, DevTools, AboutCard } from "./components/SettingsParts.jsx";
 // Accounts and sync. Importing the package boots the page's sync engine
 // (sync/client.js) — that has to happen before an app reads its storage.
 export { createSyncEngine } from "./sync/engine.js";

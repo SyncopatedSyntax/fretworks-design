@@ -2,7 +2,8 @@
 // chrome is identical everywhere. Holds the brand mark, a hamburger that opens
 // the cross-tool drawer, and the Ko-fi link. `current` is the active tool key
 // (or undefined on the shell). Drawer state is managed internally.
-import { useState } from "react";
+import { useState, useLayoutEffect } from "react";
+import { applyTextSize, readTextSize } from "../textSize.js";
 import { LogoMark } from "../logo.jsx";
 import { ToolDrawer } from "./ToolDrawer.jsx";
 import { BRAND, KOFI, HOME_PATH, toolByKey } from "../tools.js";
@@ -10,6 +11,7 @@ import { BRAND, KOFI, HOME_PATH, toolByKey } from "../tools.js";
 export function TopBar({ current, homeHref = HOME_PATH }) {
   const [open, setOpen] = useState(false);
   const tool = current ? toolByKey(current) : null;
+  useLayoutEffect(() => { applyTextSize(readTextSize()); }, []);
 
   return (
     <>

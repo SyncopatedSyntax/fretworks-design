@@ -17,7 +17,8 @@ console.log('\nWhat syncs');
 check('device-only keys never sync; progress does', () => {
   for (const k of ['fwbk_config', 'fwbk_last', 'fwsync_base', 'fw_install_dismissed', 'fw_wakelock', 'at_ios_hint', 'bs_ios_hint', 'ct_launches', 'ct_launched', 'ct_audio_hint_launch', 'fct_audio_hint_launch2', 'fct_launches'])
     eq(isSyncedKey(k), false, k);
-  for (const k of ['at_srs', 'bs_settings', 'js_charts', 'fct_chords', 'fct_seeded', 'ct_mastered', 'nt_srs', 'tri_level', 'cof_home', 'dc_srs', 'mm_mode'])
+  // fw_textsize follows you on purpose: set Large once, every trainer has it.
+  for (const k of ['at_srs', 'bs_settings', 'js_charts', 'fct_chords', 'fct_seeded', 'ct_mastered', 'nt_srs', 'tri_level', 'cof_home', 'dc_srs', 'mm_mode', 'fw_textsize'])
     eq(isSyncedKey(k), true, k);
 });
 

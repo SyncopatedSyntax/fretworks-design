@@ -7,23 +7,8 @@ import { TOOLS, HOME_PATH, BRAND, KOFI } from "../tools.js";
 import { useWakeLock } from "../useWakeLock.js";
 import { startSync } from "../sync/client.js";
 import { SyncStatus, SyncHeldNote } from "./SyncStatus.jsx";
-
-// Force-fetch the latest deploy: ask the (shell-owned, scope "/") service worker
-// to check for a new version, then reload. Navigations are network-first, so the
-// reload pulls fresh HTML + assets even before the new worker fully takes over.
-function updateApp(setBusy) {
-  setBusy(true);
-  const reload = () => window.location.reload();
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker
-      .getRegistration()
-      .then((reg) => (reg ? reg.update() : null))
-      .catch(() => {})
-      .finally(reload);
-  } else {
-    reload();
-  }
-}
+import { updateApp } from "../update.js";
+import { useTextSize } from "../useTextSize.js";
 
 // Share the toolbox: native share sheet where available (iOS/Android), else copy
 // the link to the clipboard with a brief confirmation.
@@ -53,6 +38,10 @@ export function ToolDrawer({ open, onClose, current }) {
   // life of the page. That makes it the right owner of a lock that has to
   // outlive the menu being closed.
   const wake = useWakeLock();
+  // Text size is also on every Settings tab; here it is one tap from anywhere,
+  // the launcher included. Both controls stay in step (useTextSize).
+  const [textSize, setTextSize] = useTextSize();
+  const large = textSize === "large";
   // Same reasoning starts sync here: the drawer is on every page, for the life
   // of the page. startSync() is idempotent.
   useEffect(() => { startSync(); }, []);
@@ -127,6 +116,14 @@ export function ToolDrawer({ open, onClose, current }) {
               {wake.enabled ? "☀ Screen stays on" : "☾ Keep screen on"}
             </button>
           )}
+          <button
+            className={`fw-drawer-wake${large ? " is-on" : ""}`}
+            onClick={() => setTextSize(large ? "standard" : "large")}
+            aria-pressed={large}
+            aria-label="Larger text in every trainer"
+          >
+            {large ? "Aa Large text: on" : "Aa Larger text"}
+          </button>
           <button
             className="fw-drawer-update"
             onClick={() => updateApp(setBusy)}

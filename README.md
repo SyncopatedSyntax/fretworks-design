@@ -16,6 +16,9 @@ cross-zone chrome (top bar, tool drawer, install prompt).
 | `DC`, `NOTE_NAMES`, `OPEN_MIDI`, … | Music-theory constants (from `theory.js`) |
 | `TOOLS`, `TOOL_GROUPS`, `START_PATHS`, `HOME_PATH`, `KOFI`, `BRAND` | Tool registry (`tools.js`) — `npm test` checks it |
 | `TopBar`, `ToolDrawer`, `Button`, `Card`, `Pill`, `InstallPrompt`, `LogoMark` | React components |
+| `KeyPicker` | The twelve-key picker every trainer uses (accent, subset, disabled keys, `*` mark) |
+| `SupportBanner`, `SettingsCard`, `TextSizeSetting`, `DevTools`, `AboutCard` | The parts of every Settings tab, in that order (the app's own settings go after the banner) |
+| `readTextSize`, `setTextSize`, `useTextSize`, `prettyKey`, `updateApp` | Text size (`fw_textsize`, CSS `zoom` on `.fw-zoom` areas), ♯/♭ names, "↻ Update" |
 
 ## Usage
 
